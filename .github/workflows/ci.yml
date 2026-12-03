@@ -29,6 +29,9 @@ jobs:
         with:
           version: '0.13.8'
 
+      - name: Place the test environment outside the checkout
+        run: echo "UV_PROJECT_ENVIRONMENT=$RUNNER_TEMP/snapper-delegate-venv-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+
       - name: Install locked runtime and test dependencies
         run: uv sync --frozen --extra test --no-install-project --no-build
 
